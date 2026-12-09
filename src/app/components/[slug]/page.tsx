@@ -1,3 +1,5 @@
+import { adoptAction } from "@/app/dashboard/companies/actions";
+import { listAdoptionWorkspaces } from "@/server/services/company.service";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -54,6 +56,15 @@ export default async function ComponentDetailPage({ params }: Props) {
   if (!component) notFound();
 
   const version = component.latestVersion;
+  const workspaces = viewer && version ? await listAdoptionWorkspaces(viewer.id) : [];
+  const versions = version
+    ? [
+        version.version,
+        ...component.versions
+          .map((entry) => entry.version)
+          .filter((entry) => entry !== version.version),
+      ]
+    : [];
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12">
@@ -189,6 +200,47 @@ export default async function ComponentDetailPage({ params }: Props) {
             </Card>
           ) : null}
 
+          {workspaces.length > 0 ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Track in workspace</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form action={adoptAction} className="grid gap-3">
+                  <input type="hidden" name="slug" value={component.slug} />
+                  <label className="grid gap-1 text-sm">
+                    Workspace
+                    <select
+                      name="workspaceId"
+                      className="bg-background rounded-md border p-2"
+                      required
+                    >
+                      {workspaces.map((workspace) => (
+                        <option key={workspace.id} value={workspace.id}>
+                          {workspace.organization.name} / {workspace.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="grid gap-1 text-sm">
+                    Version
+                    <select
+                      name="version"
+                      className="bg-background rounded-md border p-2"
+                      required
+                    >
+                      {versions.map((entry) => (
+                        <option key={entry} value={entry}>
+                          {entry}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <Button type="submit">Record version</Button>
+                </form>
+              </CardContent>
+            </Card>
+          ) : null}
           {component.versions.length > 1 ? (
             <Card>
               <CardHeader>

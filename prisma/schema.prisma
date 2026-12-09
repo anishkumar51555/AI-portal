@@ -56,6 +56,9 @@ model User {
   githubLogin String? @unique
   role        Role    @default(USER)
 
+  companyInvitations OrganizationInvitation[]
+  companyMemberships OrganizationMember[]
+  companyInstallations ComponentInstallation[]
   accounts   Account[]
   sessions   Session[]
   components Component[]
@@ -193,6 +196,9 @@ model ComponentVersion {
   latestFor Component? @relation("LatestVersion")
   downloads Download[]
 
+  installations ComponentInstallation[]
+
+  @@unique([componentId, id])
   @@unique([componentId, version])
   @@index([componentId, createdAt(sort: Desc)])
 }
@@ -305,4 +311,62 @@ model RateLimit {
   @@id([key, windowStart])
   // Sweeping expired windows: DELETE WHERE windowStart < now() - interval.
   @@index([windowStart])
+}
+enum CompanyRole {
+  OWNER
+  ADMIN
+  DEVELOPER
+}
+
+model Organization {
+  id String @id @default(cuid())
+  name String
+  createdAt DateTime @default(now())
+  members OrganizationMember[]
+  invitations OrganizationInvitation[]
+  workspaces Workspace[]
+}
+
+model OrganizationMember {
+  organizationId String
+  userId String
+  role CompanyRole @default(DEVELOPER)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@id([organizationId, userId])
+  @@index([userId])
+}
+
+model OrganizationInvitation {
+  organizationId String
+  userId String
+  expiresAt DateTime
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([organizationId, userId])
+  @@index([userId])
+}
+
+model Workspace {
+  id String @id @default(cuid())
+  organizationId String
+  name String
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  installations ComponentInstallation[]
+  @@unique([organizationId, name])
+}
+
+model ComponentInstallation {
+  workspaceId String
+  componentId String
+  versionId String
+  checksumSha256 String
+  installedById String
+  createdAt DateTime @default(now())
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  version ComponentVersion @relation(fields: [componentId, versionId], references: [componentId, id], onDelete: Restrict)
+  installedBy User @relation(fields: [installedById], references: [id], onDelete: Restrict)
+  @@id([workspaceId, componentId])
+  @@index([componentId, versionId])
+  @@index([installedById])
 }

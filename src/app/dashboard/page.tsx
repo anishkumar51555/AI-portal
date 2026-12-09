@@ -47,7 +47,12 @@ export default async function DashboardPage() {
             </Badge>
           </p>
         </div>
-        <Button render={<Link href="/publish" />}>Publish a component</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" render={<Link href="/dashboard/companies" />}>
+            Companies
+          </Button>
+          <Button render={<Link href="/publish" />}>Publish a component</Button>
+        </div>
       </header>
 
       {components.length === 0 ? (

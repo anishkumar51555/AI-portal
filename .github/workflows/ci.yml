@@ -82,13 +82,13 @@ jobs:
       # `bitnami/minio` now has zero tags and the pull fails with "manifest
       # unknown". The surviving `bitnamilegacy/*` mirror is frozen and
       # unmaintained, so we use the image docker-compose.yml already uses and
-      # accept the extra lines. CI and local now run the same MinIO.
+      # accept the extra lines. CI uses a pinned MinIO build for integration tests.
       - name: Start MinIO
         run: |
           docker run -d --name minio -p 9000:9000 \
             -e MINIO_ROOT_USER=minioadmin \
             -e MINIO_ROOT_PASSWORD=minioadmin \
-            minio/minio:latest server /data
+            ghcr.io/coollabsio/minio@sha256:69b55a1c1c5dc285ce04db96689f5b2102317fc77a50680a1874ca6efd1c87f9 server /data
 
           # Poll the liveness endpoint rather than `sleep`: the container is
           # usually ready in ~1s, and a fixed sleep is either slow or flaky.
@@ -102,22 +102,26 @@ jobs:
             sleep 1
           done
 
-          # bitnami/minio created this via MINIO_DEFAULT_BUCKETS; the official
-          # image has no equivalent, so create it explicitly.
-          #
-          # MC_HOST_<alias> configures the target from the environment. A
-          # separate `mc alias set` would be pointless here — each `--rm`
-          # container is a fresh filesystem, so the alias it writes is gone
-          # before the next command runs.
-          docker run --rm --network host \
-            -e MC_HOST_ci="http://minioadmin:minioadmin@localhost:9000" \
-            minio/mc:latest mb --ignore-existing ci/ai-portal-test
-
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - run: npm ci
+      - name: Create test bucket
+        run: |
+          node --input-type=module <<'JS'
+          import { CreateBucketCommand, S3Client } from "@aws-sdk/client-s3";
+          const client = new S3Client({
+            endpoint: process.env.S3_ENDPOINT,
+            region: process.env.S3_REGION ?? "us-east-1",
+            forcePathStyle: true,
+            credentials: {
+              accessKeyId: process.env.S3_ACCESS_KEY_ID,
+              secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+            },
+          });
+          await client.send(new CreateBucketCommand({ Bucket: process.env.S3_BUCKET }));
+          JS
       - run: npx prisma generate
       - run: npx prisma migrate deploy
 
