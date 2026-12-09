@@ -27,12 +27,12 @@ upgrades, and rollback are future work.
 
 ## Code and access rules
 
-| Entry point | Behavior |
-| --- | --- |
-| [Dashboard](../src/app/dashboard/page.tsx) | Links to the Companies page from My components. |
-| [Companies page](../src/app/dashboard/companies/page.tsx) | Shows the user's companies, invitations, workspaces, and pinned versions. |
-| [Component page](../src/app/components/%5Bslug%5D/page.tsx) | Shows available workspaces and component versions for a signed-in user. |
-| [Server actions](../src/app/dashboard/companies/actions.ts) | Require a session, validate form values, and report the outcome. |
+| Entry point                                                                                                                     | Behavior                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [Dashboard](../src/app/dashboard/page.tsx)                                                                                      | Links to the Companies page from My components.                                               |
+| [Companies page](../src/app/dashboard/companies/page.tsx)                                                                       | Shows the user's companies, invitations, workspaces, and pinned versions.                     |
+| [Component page](../src/app/components/%5Bslug%5D/page.tsx)                                                                     | Shows available workspaces and component versions for a signed-in user.                       |
+| [Server actions](../src/app/dashboard/companies/actions.ts)                                                                     | Require a session, validate form values, and report the outcome.                              |
 | [Company service](../src/server/services/company.service.ts) and [repository](../src/server/repositories/company.repository.ts) | Scope company and workspace access by membership and handle database changes in transactions. |
 
 Company roles are scoped to one company. The existing User, Publisher, and Admin
@@ -55,13 +55,13 @@ The [Prisma schema](../prisma/schema.prisma) and
 [company workspace migration](../prisma/migrations/20261209100000_add_company_workspaces/migration.sql)
 add the following records.
 
-| Record | What it stores |
-| --- | --- |
-| Organization | Company name and creation time. |
-| OrganizationMember | The user, company, and role. |
-| OrganizationInvitation | The company, invited user, and expiry. |
-| Workspace | A named team or project within a company. |
-| ComponentInstallation | Workspace, exact component version, checksum, installer, and creation time. |
+| Record                 | What it stores                                                              |
+| ---------------------- | --------------------------------------------------------------------------- |
+| Organization           | Company name and creation time.                                             |
+| OrganizationMember     | The user, company, and role.                                                |
+| OrganizationInvitation | The company, invited user, and expiry.                                      |
+| Workspace              | A named team or project within a company.                                   |
+| ComponentInstallation  | Workspace, exact component version, checksum, installer, and creation time. |
 
 The migration adds five tables, a role enum, foreign keys, and indexes. A
 composite foreign key ties each pin to a version of the selected component.

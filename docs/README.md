@@ -12,23 +12,23 @@ components: **Skills**, **Plugins**, **Agents**, and **MCP Gateways**.
 
 ## Read in this order
 
-| #   | Document                                                 | What it answers                                                 | Read when                     |
-| --- | -------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------- |
-| 00  | [Overview & Scope](00-overview.md)                       | What are we building, and _not_ building?                       | First. Always.                |
-| 01  | [Architecture](01-architecture.md)                       | What are the moving parts and why?                              | Before any code.              |
-| 02  | [Data Model](02-data-model.md)                           | What does the database look like?                               | Phase 2.                      |
-| 03  | [API Contract](03-api-contract.md)                       | Every endpoint, request, response, error.                       | Phase 2–4.                    |
-| 04  | [Sequence Flows](04-sequence-flows.md)                   | End-to-end runtime behaviour, diagrammed.                       | Before implementing any flow. |
-| 05  | [Infrastructure](05-infrastructure.md)                   | Docker, environments, cloud topology.                           | Phase 0 and Phase 5.          |
-| 06  | [Component Manifest Spec](06-component-manifest-spec.md) | The `component.json` contract. **The core IP of this project.** | Phase 3.                      |
-| 07  | [Template Catalog](07-template-catalog.md)               | What's inside the four boilerplates.                            | Phase 2.                      |
-| 08  | [Security Model](08-security-model.md)                   | AuthN/AuthZ, upload safety, threat table.                       | Phase 1 and Phase 3.          |
-| 09  | **[Implementation Plan](09-implementation-plan.md)**     | **The day-by-day build order. Start here to code.**             | Every day.                    |
-| 10  | [CI/CD & Deployment](10-cicd-and-deployment.md)          | GitHub Actions + Azure DevOps + release.                        | Phase 5.                      |
-| 11  | [Testing Strategy](11-testing-strategy.md)               | What to test, how much, with what.                              | Continuously.                 |
-| 12  | [Enterprise Standards](12-enterprise-standards.md)       | The practices that make this look senior.                       | Skim now, apply throughout.   |
-| 13  | [Feature Test Matrix](13-feature-test-matrix.md)         | Which features actually have tests, and how to close a gap.     | After building anything.      |
-| 14  | [Company Workspaces and Version Tracking](14-company-workspaces.md) | How companies invite members and pin versions. | Company portal changes. |
+| #   | Document                                                            | What it answers                                                 | Read when                     |
+| --- | ------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------- |
+| 00  | [Overview & Scope](00-overview.md)                                  | What are we building, and _not_ building?                       | First. Always.                |
+| 01  | [Architecture](01-architecture.md)                                  | What are the moving parts and why?                              | Before any code.              |
+| 02  | [Data Model](02-data-model.md)                                      | What does the database look like?                               | Phase 2.                      |
+| 03  | [API Contract](03-api-contract.md)                                  | Every endpoint, request, response, error.                       | Phase 2–4.                    |
+| 04  | [Sequence Flows](04-sequence-flows.md)                              | End-to-end runtime behaviour, diagrammed.                       | Before implementing any flow. |
+| 05  | [Infrastructure](05-infrastructure.md)                              | Docker, environments, cloud topology.                           | Phase 0 and Phase 5.          |
+| 06  | [Component Manifest Spec](06-component-manifest-spec.md)            | The `component.json` contract. **The core IP of this project.** | Phase 3.                      |
+| 07  | [Template Catalog](07-template-catalog.md)                          | What's inside the four boilerplates.                            | Phase 2.                      |
+| 08  | [Security Model](08-security-model.md)                              | AuthN/AuthZ, upload safety, threat table.                       | Phase 1 and Phase 3.          |
+| 09  | **[Implementation Plan](09-implementation-plan.md)**                | **The day-by-day build order. Start here to code.**             | Every day.                    |
+| 10  | [CI/CD & Deployment](10-cicd-and-deployment.md)                     | GitHub Actions + Azure DevOps + release.                        | Phase 5.                      |
+| 11  | [Testing Strategy](11-testing-strategy.md)                          | What to test, how much, with what.                              | Continuously.                 |
+| 12  | [Enterprise Standards](12-enterprise-standards.md)                  | The practices that make this look senior.                       | Skim now, apply throughout.   |
+| 13  | [Feature Test Matrix](13-feature-test-matrix.md)                    | Which features actually have tests, and how to close a gap.     | After building anything.      |
+| 14  | [Company Workspaces and Version Tracking](14-company-workspaces.md) | How companies invite members and pin versions.                  | Company portal changes.       |
 
 ### ⚡ Read this before reading anything above
 
