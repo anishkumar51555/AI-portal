@@ -1,18 +1,7 @@
 import Link from "next/link";
 import { getSessionUser } from "@/server/auth/guards";
 import { signOutAction } from "@/server/auth/actions";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
+import { buttonVariants } from "@/components/ui/button";
 /**
  * Site header — part of the app shell.
  *
@@ -30,7 +19,7 @@ export async function SiteHeader() {
 
   return (
     <header className="border-border/60 bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6">
+      <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-2">
         <Link href="/" className="font-semibold tracking-tight">
           AI Component Portal
         </Link>
@@ -47,76 +36,58 @@ export async function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          {user ? <UserMenu user={user} /> : <SignInLink />}
-        </div>
+        {user ? (
+          <nav
+            aria-label="Account"
+            className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+          >
+            <Link href="/dashboard" className="hover:underline">
+              My components
+            </Link>
+            <Link href="/dashboard/companies" className="hover:underline">
+              Companies
+            </Link>
+            <details className="relative">
+              <summary className="hover:bg-muted cursor-pointer rounded-md px-2 py-1">
+                Account
+              </summary>
+              <div className="bg-popover border-border absolute right-0 z-50 mt-2 grid w-48 gap-2 rounded-md border p-3 shadow-md">
+                <span className="text-muted-foreground truncate text-xs">
+                  {user.githubLogin ?? user.name ?? "Signed in"}
+                </span>
+                <Link href="/publish" className="hover:underline">
+                  Publish
+                </Link>
+                {user.role === "ADMIN" ? (
+                  <Link href="/admin" className="hover:underline">
+                    Admin
+                  </Link>
+                ) : null}
+                <form action={signOutAction}>
+                  <button type="submit" className="cursor-pointer hover:underline">
+                    Sign out
+                  </button>
+                </form>
+              </div>
+            </details>
+          </nav>
+        ) : (
+          <div className="ml-auto">
+            <SignInLink />
+          </div>
+        )}
       </div>
     </header>
   );
 }
 
 function SignInLink() {
-  // shadcn now builds on Base UI, not Radix: composition is `render={<El />}`,
-  // not `asChild`. Same idea — render as a Link but keep the Button styling and
-  // behaviour — different prop.
   return (
-    <Button size="sm" render={<Link href="/login" />}>
+    <Link
+      href={{ pathname: "/login", query: { callbackUrl: "/dashboard" } }}
+      className={buttonVariants({ size: "sm" })}
+    >
       Sign in
-    </Button>
-  );
-}
-
-type SessionUser = NonNullable<Awaited<ReturnType<typeof getSessionUser>>>;
-
-function UserMenu({ user }: { user: SessionUser }) {
-  const label = user.githubLogin ?? user.name ?? "Account";
-  const initials = (user.name ?? user.githubLogin ?? "?").slice(0, 2).toUpperCase();
-
-  return (
-    <DropdownMenu>
-      {/* The trigger renders a real <button>: keyboard-reachable and announced
-          by screen readers. A clickable <div> here would be a bug (rules/60). */}
-      <DropdownMenuTrigger
-        className="focus-visible:ring-ring flex items-center gap-2 rounded-full focus-visible:ring-2 focus-visible:outline-none"
-        aria-label={`Account menu for ${label}`}
-      >
-        <Avatar className="size-8">
-          {user.image ? <AvatarImage src={user.image} alt="" /> : null}
-          <AvatarFallback>{initials}</AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="flex flex-col gap-1">
-          <span className="truncate font-medium">{label}</span>
-          <Badge variant="secondary" className="w-fit text-[10px]">
-            {user.role}
-          </Badge>
-        </DropdownMenuLabel>
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuItem render={<Link href="/dashboard" />}>
-          My components
-        </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/publish" />}>Publish</DropdownMenuItem>
-        {user.role === "ADMIN" ? (
-          <DropdownMenuItem render={<Link href="/admin" />}>Admin</DropdownMenuItem>
-        ) : null}
-
-        <DropdownMenuSeparator />
-
-        {/* A form POST, not a link. Signing out is a state change and must not be
-            triggerable by a link prefetch or a crawler following a GET. */}
-        <form action={signOutAction}>
-          <DropdownMenuItem
-            render={<button type="submit" />}
-            className="w-full cursor-default text-left"
-          >
-            Sign out
-          </DropdownMenuItem>
-        </form>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    </Link>
   );
 }
