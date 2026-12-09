@@ -28,6 +28,7 @@ components: **Skills**, **Plugins**, **Agents**, and **MCP Gateways**.
 | 11  | [Testing Strategy](11-testing-strategy.md)               | What to test, how much, with what.                              | Continuously.                 |
 | 12  | [Enterprise Standards](12-enterprise-standards.md)       | The practices that make this look senior.                       | Skim now, apply throughout.   |
 | 13  | [Feature Test Matrix](13-feature-test-matrix.md)         | Which features actually have tests, and how to close a gap.     | After building anything.      |
+| 14  | [Company Workspaces and Version Tracking](14-company-workspaces.md) | How companies invite members and pin versions. | Company portal changes. |
 
 ### ⚡ Read this before reading anything above
 
